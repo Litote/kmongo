@@ -2,34 +2,31 @@
 
 KMongo was created in *2016*, when there was no official MongoDB Kotlin driver.
 
-On *June 28, 2023*, a Kotlin driver, whose development I was able to follow, was [made available by MongoDb](https://www.mongodb.com/docs/drivers/kotlin/coroutine/current/).
+On *June 28, 2023*, a Kotlin driver, whose development I was able to follow,
+was [made available by MongoDB](https://www.mongodb.com/docs/drivers/kotlin/coroutine/current/).
+Many thanks to the MongoDB team for giving Kotlin the support it deserves!
 
-KMongo is therefore officially deprecated in favor of this driver. What does this mean concretely?
+## Meet KMongo DSL
 
-- If you are starting a new project, use the official Kotlin driver. You will get support from the MongoDB team.
+[KMongo DSL](https://kmongo-dsl.litote.org/) brings the KMongo experience to the official
+MongoDB Kotlin drivers (sync and coroutine). It doesn't wrap the driver: it adds
+Kotlin extensions on top of it, as KMongo did with the Java driver:
 
-- If you have an existing project using KMongo, there's no rush to switch to the official driver: I'll maintain KMongo for several more years for my own projects.
-  But no more evolutions will be added.
-  You will therefore have to plan a migration from KMongo to the MongoDB Kotlin driver within a few months/years.
+- the type-safe query DSL (`col.findOne(Jedi::name eq "Yoda")`), with optional KSP or KAPT generated property paths
+- Mongo shell query strings
+- Jackson or kotlinx.serialization mapping, including `Id<T>` typed ids
+- the familiar collection extensions (`findOneById`, `save`, `updateOne(entity)`, `ensureIndex`...)
 
-## How to switch from KMongo to the MongoDB Kotlin driver ?
+## What should I do?
 
-You can read the [official migration guide](https://www.mongodb.com/docs/drivers/kotlin/coroutine/current/migrate-kmongo/) in the MongoDB Kotlin documentation to learn how to migrate to the MongoDB Kotlin driver.
+- **New project**: use the official Kotlin driver, with [KMongo DSL](https://kmongo-dsl.litote.org/quick-start/) if you like the KMongo style.
+- **Existing KMongo project**: follow the [migration guide](https://kmongo-dsl.litote.org/migration-kmongo-to-kmongo-dsl/).
+  For most projects it's mostly a dependency update.
+  The [official MongoDB migration guide](https://www.mongodb.com/docs/drivers/kotlin/coroutine/current/migrate-kmongo/) is also worth reading.
 
-- The MognoDB Kotlin driver supports "native" object mapping and also kotlinx-serialization.
-  If you use one of these two mappings in KMongo, the transition will therefore be relatively simple.
-  If you use jackson mapping, there will be a little more effort.
+KMongo itself is no longer maintained: **5.12.0 is the last release**.
 
-- The MongoDB Kotlin driver has a synchronous version and a coroutine version. 
-If you are using one of these versions in KMongo, you should have no problem.
-
-- The missing feature currently with the official kotlin driver is the construction of queries which is a [little less intuitive](https://www.mongodb.com/docs/drivers/kotlin/coroutine/current/migrate-kmongo/#construct-queries).
-
-However, you can still use KMongo's query system coupled with the official driver. 
-As I migrate my own projects, I plan to release an isolated utility library
-that will simplify the transition from KMongo query system to the new kotlin driver.
-
-Many thanks to the MongoDB team for giving kotlin the support it deserves!
+Source code: [github.com/Litote/kmongo-dsl](https://github.com/Litote/kmongo-dsl)
 
 # ![KMongo logo](assets/images/kmongo.png) **KMongo** - a Kotlin toolkit for Mongo  
 

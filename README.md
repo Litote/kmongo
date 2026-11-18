@@ -1,6 +1,7 @@
-# <span style="color:red">KMongo is now deprecated</span> : do not use it for a new project
+# <span style="color:red">KMongo is no longer maintained</span>: please use [KMongo DSL](https://kmongo-dsl.litote.org/)
 
-<span style="color:red">Look at the [Deprecation notice](https://litote.org/kmongo)</span>
+<span style="color:red">KMongo DSL brings the KMongo query DSL and extensions to the official MongoDB Kotlin drivers.
+See the [migration guide](https://kmongo-dsl.litote.org/migration-kmongo-to-kmongo-dsl/) and the [Deprecation notice](https://litote.org/kmongo).</span>
 
 [![Gitter](https://badges.gitter.im/kmongoo/Lobby.svg)](https://gitter.im/kmongoo/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=body_badge)
  [![Maven Central](https://img.shields.io/maven-central/v/org.litote.kmongo/kmongo)](https://central.sonatype.com/artifact/org.litote.kmongo/kmongo)
